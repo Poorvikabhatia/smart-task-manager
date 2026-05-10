@@ -214,6 +214,12 @@ DELETE /api/delete_task/<id>
 
 ---
 
+# Project Demo Video
+
+Drive Link: [Watch Demo Video](https://drive.google.com/file/d/1V5_AH75C23ZtHAGIKgVUWC7o6UYc8Yu0/view?usp=sharing)
+
+---
+
 # Dashboard Analytics
 
 The application uses Pandas and NumPy for:
