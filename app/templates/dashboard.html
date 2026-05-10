@@ -1,0 +1,168 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">
+    Dashboard
+</h2>
+
+<div class="row mb-4">
+
+    <div class="col-md-3">
+        <div class="card bg-primary text-white p-3 shadow text-center">
+            <h5>Total Tasks</h5>
+            <h2>{{ analytics.total_tasks }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-success text-white p-3 shadow text-center">
+            <h5>Completed</h5>
+            <h2>{{ analytics.completed_tasks }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-warning text-dark p-3 shadow text-center">
+            <h5>Pending</h5>
+            <h2>{{ analytics.pending_tasks }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-dark text-white p-3 shadow text-center">
+            <h5>Completion %</h5>
+            <h2>{{ analytics.completion_percentage }}%</h2>
+        </div>
+    </div>
+
+</div>
+
+<div class="row">
+
+    <div class="col-md-4">
+
+        <div class="card shadow p-4 mb-4">
+
+            <h4 class="mb-3">Add Task</h4>
+
+            <form method="POST" action="{{ url_for('main.add_task') }}">
+
+                <div class="mb-3">
+                    <input type="text"
+                           name="title"
+                           class="form-control"
+                           placeholder="Task Title"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <textarea name="description"
+                              class="form-control"
+                              placeholder="Task Description"
+                              required></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">
+                        Priority
+                    </label>
+                    <select name="priority" class="form-control">
+                        <option>High</option>
+                        <option>Medium</option>
+                        <option>Low</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">
+                        Status
+                    </label>
+                    <select name="status" class="form-control">
+                        <option>Pending</option>
+                        <option>Completed</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-dark w-100">
+                    Add Task
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-8">
+
+        <div class="card shadow p-4">
+
+            <div class="d-flex justify-content-between">
+
+                <h4>Your Tasks</h4>
+
+                <a href="{{ url_for('auth.logout') }}"
+                   class="btn btn-danger btn-sm">
+                    Logout
+                </a>
+
+            </div>
+
+            <hr>
+
+            {% for task in tasks %}
+
+            <div class="border rounded p-3 mb-3">
+
+                <h5>{{ task.title }}</h5>
+
+                <p>{{ task.description }}</p>
+
+                <p class="text-muted">
+                    Created:
+                    {{ task.created_date }}
+                </p>
+
+                <span class="badge bg-primary">
+                    {{ task.priority }}
+                </span>
+
+                <form method="POST"
+                      action="{{ url_for('main.update_task', id=task.id) }}"
+                      class="d-inline">
+
+                    <select name="status"
+                            onchange="this.form.submit()"
+                            class="form-select d-inline w-auto">
+
+                        <option value="Pending"
+                            {% if task.status == 'Pending' %} selected {% endif %}>
+                            Pending
+                        </option>
+
+                        <option value="Completed"
+                            {% if task.status == 'Completed' %} selected {% endif %}>
+                            Completed
+                        </option>
+
+                    </select>
+
+                </form>
+
+                <a href="{{ url_for('main.delete_task', id=task.id) }}"
+                   class="btn btn-sm btn-danger float-end">
+                    Delete
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

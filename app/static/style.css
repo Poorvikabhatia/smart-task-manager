@@ -1,0 +1,43 @@
+body {
+
+    background-color: #f4f7fc;
+
+    font-family: Arial, sans-serif;
+}
+
+.card {
+
+    border: none;
+
+    border-radius: 12px;
+}
+
+h2, h3, h4, h5 {
+
+    font-weight: bold;
+}
+
+.btn-dark {
+
+    border-radius: 8px;
+}
+
+.form-control,
+.form-select {
+
+    border-radius: 8px;
+}
+
+.badge {
+
+    font-size: 14px;
+
+    padding: 8px;
+}
+
+.card:hover {
+
+    transform: scale(1.02);
+
+    transition: 0.3s;
+}
